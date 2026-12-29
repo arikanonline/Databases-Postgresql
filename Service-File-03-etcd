@@ -1,0 +1,28 @@
+ETCD_NAME="etcd2"
+ETCD_LISTEN_PEER_URLS="http://100.25.10.28:2380,http://127.0.0.1:7001"
+ETCD_LISTEN_CLIENT_URLS="http://127.0.0.1:2379, http://100.25.10.28:2379"
+ETCD_INITIAL_ADVERTISE_PEER_URLS="http://100.25.10.28:2380"
+ETCD_INITIAL_CLUSTER="etcd1=http://100.10.10.26:2380,etcd2=http://100.25.10.27:2380,etcd3=http://100.25.10.28:2380"
+ETCD_ADVERTISE_CLIENT_URLS="http://100.25.10.28:2379"
+ETCD_INITIAL_CLUSTER_TOKEN="cluster1"
+ETCD_INITIAL_CLUSTER_STATE="new"
+ETCD_ENABLE_V2="true"
+
+heartbeat-interval: 100
+election-timeout: 1000
+
+snapshot-count: 10000
+
+# Maximum number of snapshot files to retain (0 is unlimited).
+max-snapshots: 5
+
+# Maximum number of wal files to retain (0 is unlimited).
+max-wals: 5
+
+# Sets the maximum size (in bytes) that the etcd backend database may consume.
+# Exceeding this triggers an alarm and puts etcd in read-only mode.
+# Set to 0 to use the default 2GiB limit.
+quota-backend-bytes: 8589934592
+
+auto-compaction-mode: periodic
+auto-compaction-retention: "1"
